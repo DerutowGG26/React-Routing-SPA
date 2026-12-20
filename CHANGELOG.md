@@ -55,3 +55,19 @@
 - **Decision & justification:** Chose a separate service layer because it simplifies code reuse and makes API logic easier to test independently.
 - **Concepts explained:** Service layer, HTTP requests, route loaders and separation of concerns.
 - **TODO:** Define character types and API service functions.
+
+## 2026-12-20 — Character data model
+
+- **Did:** Selected a minimal TypeScript model for character data.
+- **Options considered:** Full API response model versus a model containing only fields required by the UI.
+- **Decision & justification:** Chose only the fields used by the UI to avoid unnecessary types and keep the implementation focused.
+- **Concepts explained:** TypeScript interfaces, API response types and pagination metadata.
+- **TODO:** Implement character types and API service functions.
+
+## 2026-12-20 — Network testing strategy
+
+- **Did:** Selected Vitest mocks for network testing.
+- **Options considered:** Vitest fetch mocks and Mock Service Worker (MSW).
+- **Decision & justification:** Chose Vitest mocks because they require less setup and make it easier to write focused service tests.
+- **Concepts explained:** vi.stubGlobal, vi.fn, mocked fetch and HTTP response testing.
+- **TODO:** Test character API service.
