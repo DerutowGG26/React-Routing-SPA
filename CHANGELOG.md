@@ -28,6 +28,30 @@
 
 - **Did:** Selected Page Object Model for organizing Playwright tests.
 - **Options considered:** Inline selectors and Page Object Model. Compared simplicity, code reuse, maintainability and test organization.
-- **Decision & justification:** [Student's own justification.]
+- **Decision & justification:** Chose Page Object Model because reusable page locators and actions will reduce repeated code and make tests easier to maintain.
 - **Concepts explained:** Page Object Model, locators, reusable page interactions and separation of test logic.
 - **TODO:** Define page objects and E2E test scenarios.
+
+## 2026-12-20 — Nested master-detail layout
+
+- **Did:** Approved a nested layout with a persistent character list and a detail view rendered through Outlet.
+- **Options considered:** Separate detail page versus nested master-detail layout. Compared navigation convenience, preserved list context and user experience.
+- **Decision & justification:** Chose nested master-detail because users can correct a mistaken character selection by choosing another character without leaving the catalog or losing the current list context.
+- **Concepts explained:** Nested routes, Outlet and master-detail interface.
+- **TODO:** Implement route hierarchy, list and detail loaders.
+
+## 2026-12-20 — Nested master-detail layout
+
+- **Did:** Approved a nested layout with a persistent character list and a detail view rendered through Outlet.
+- **Options considered:** Separate detail page versus nested master-detail layout. Compared navigation convenience, preserved list context and user experience.
+- **Decision & justification:** Chose nested master-detail because users can correct a mistaken character selection by choosing another character without leaving the catalog or losing the current list context.
+- **Concepts explained:** Nested routes, Outlet and master-detail interface.
+- **TODO:** Implement route hierarchy, list and detail loaders.
+
+## 2026-12-20 — API service architecture
+
+- **Did:** Selected a separate service layer for API requests.
+- **Options considered:** API requests inside route loaders versus a separate service module. Compared separation of responsibilities, reusability and testability.
+- **Decision & justification:** Chose a separate service layer because it simplifies code reuse and makes API logic easier to test independently.
+- **Concepts explained:** Service layer, HTTP requests, route loaders and separation of concerns.
+- **TODO:** Define character types and API service functions.
