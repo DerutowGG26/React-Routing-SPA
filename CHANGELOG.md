@@ -111,3 +111,19 @@
 - **Decision & justification:** Chose Form because I am more familiar with HTML forms and find them simpler. Chose useSearchParams because I consider it more suitable for our website.
 - **Concepts explained:** GET forms, URL parameters, useSearchParams and navigation history.
 - **TODO:** Implement URL-synced pagination and search tests.
+
+## 2026-12-21 — E2E network mocking
+
+- **Did:** Selected Playwright page.route() for API mocking in E2E tests.
+- **Options considered:** Real Rick and Morty API versus intercepted API responses.
+- **Decision & justification:** Chose page.route() because I want to test our application itself without depending on external API availability.
+- **Concepts explained:** Network interception, mocked API responses, deterministic E2E tests.
+- **TODO:** Implement Page Objects and user journey tests.
+
+## 2026-12-21 — E2E Page Object structure
+
+- **Did:** Selected one CharactersPage object for catalog interactions.
+- **Options considered:** One combined CharactersPage versus separate CharactersPage and CharacterDetailsPanel objects.
+- **Decision & justification:** Chose one CharactersPage because I prefer keeping all catalog interactions together in one file.
+- **Concepts explained:** Page Object Model, locators, reusable page actions.
+- **TODO:** Implement CharactersPage and E2E user journeys.
