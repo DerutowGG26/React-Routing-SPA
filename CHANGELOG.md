@@ -95,3 +95,19 @@
 - **Decision & justification:** Preserved page and search parameters so users do not lose their current catalog context.
 - **Concepts explained:** useParams, useLocation, useNavigation, Link, aria-current and navigation testing.
 - **TODO:** Implement URL-synced search and pagination.
+
+## 2026-12-21 — Search implementation
+
+- **Did:** Selected React Router Form with GET method for URL-synced search.
+- **Options considered:** React Router Form versus useSearchParams.
+- **Decision & justification:** Chose React Router Form because I am more familiar with forms and find this approach simpler and easier to understand.
+- **Concepts explained:** GET forms, URLSearchParams, form submission and loader revalidation.
+- **TODO:** Implement URL-synced search and pagination.
+
+## 2026-12-21 — Search and pagination controls
+
+- **Did:** Selected React Router GET Form for search and useSearchParams for pagination.
+- **Options considered:** React Router Form versus useSearchParams for search; Link versus useSearchParams for pagination.
+- **Decision & justification:** Chose Form because I am more familiar with HTML forms and find them simpler. Chose useSearchParams because I consider it more suitable for our website.
+- **Concepts explained:** GET forms, URL parameters, useSearchParams and navigation history.
+- **TODO:** Implement URL-synced pagination and search tests.
