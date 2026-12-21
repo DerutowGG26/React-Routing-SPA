@@ -71,3 +71,27 @@
 - **Decision & justification:** Chose Vitest mocks because they require less setup and make it easier to write focused service tests.
 - **Concepts explained:** vi.stubGlobal, vi.fn, mocked fetch and HTTP response testing.
 - **TODO:** Test character API service.
+
+## 2026-12-21 — Loader organization
+
+- **Did:** Selected inline route loaders inside `router.tsx`.
+- **Options considered:** Loaders inside `router.tsx` versus a separate `characterLoaders.ts` module.
+- **Decision & justification:** Chose inline loaders because keeping route configuration and related loading logic together reduces unnecessary files and makes the project easier to navigate.
+- **Concepts explained:** React Router loaders, request, params, URLSearchParams and AbortSignal.
+- **TODO:** Implement list and detail loaders and connect loader data to components.
+
+## 2026-12-21 — Character route loaders
+
+- **Did:** Connected character API service to React Router loaders for the character list and character details.
+- **Options considered:** Inline loaders in router.tsx versus a separate loader module.
+- **Decision & justification:** Kept loaders inside router.tsx to keep route configuration and related loading logic together.
+- **Concepts explained:** LoaderFunctionArgs, request.signal, URLSearchParams, useLoaderData and route parameters.
+- **TODO:** Implement character navigation, detail closing, loading states, search and pagination.
+
+## 2026-12-21 — Master-detail navigation
+
+- **Did:** Added clickable character links, selected character highlighting, detail closing and navigation loading state. Added RTL tests for catalog loading and opening/closing details.
+- **Options considered:** Navigating to character details while preserving query parameters versus returning to a default catalog URL.
+- **Decision & justification:** Preserved page and search parameters so users do not lose their current catalog context.
+- **Concepts explained:** useParams, useLocation, useNavigation, Link, aria-current and navigation testing.
+- **TODO:** Implement URL-synced search and pagination.
