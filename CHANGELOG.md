@@ -135,3 +135,11 @@
 - **Decision & justification:** Chose direct navigation because the 404 check is an occasional standalone action and does not justify adding another method to CharactersPage.
 - **Concepts explained:** Direct browser navigation in Playwright, testing unknown routes and user-visible behavior.
 - **TODO:** Implement and run the 404 E2E test.
+
+## 2026-12-24 — Complete Playwright E2E coverage
+
+- **Did:** Completed five Playwright E2E tests covering application loading, pagination, master-detail navigation, search and 404 handling.
+- **Options considered:** Direct navigation with page.goto() versus adding a reusable method to CharactersPage for the 404 scenario.
+- **Decision & justification:** Chose direct navigation because the 404 check is an occasional standalone action and does not justify another Page Object method.
+- **Concepts explained:** E2E testing, API mocking, Page Object Model, URL assertions and user-visible behavior.
+- **TODO:** Implement responsive dark visual design, complete About page and deployment.
