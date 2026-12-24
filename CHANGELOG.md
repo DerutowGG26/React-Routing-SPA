@@ -167,3 +167,8 @@
 - **Decision & justification:** Chose root-level error handling because I want errors from any part of the application to be handled consistently.
 - **Concepts explained:** React Router errorElement, route error boundaries, loader errors and fallback UI.
 - **TODO:** Implement a global error page with a user-friendly message and navigation back to the catalog.
+
+### Added
+
+- Completed the About page with the author's GitHub profile and a link to the official RS School React course.
+- Added consistent styling for About page links, including accent colors and hover effects.

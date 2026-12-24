@@ -359,3 +359,13 @@ input:focus-visible {
 .characters-content:has(.details-panel:empty) {
   grid-template-columns: 1fr;
 }
+
+.about-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-link:hover {
+  color: var(--color-accent-hover);
+}
