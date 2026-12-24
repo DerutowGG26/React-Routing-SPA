@@ -86,7 +86,7 @@ test('pagination changes the URL and displayed characters', async ({ page }) => 
   await expect(page.getByText('Morty Smith')).toBeVisible();
 
   await charactersPage.goToNextPage();
-  await expect(page).toHaveURL(/page=2/u);
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\?page=2$/u);
   await expect(page.getByText('Morty Smith')).toBeVisible();
   await expect(page.getByText('Rick Sanchez')).not.toBeVisible();
 });
@@ -96,15 +96,15 @@ test('opens and closes character details while preserving the catalog URL', asyn
   const charactersPage = new CharactersPage(page);
 
   await charactersPage.goto();
-  await expect(page).toHaveURL(/\/characters\?page=1$/u);
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\?page=1$/u);
   await expect(page.getByText('Rick Sanchez')).toBeVisible();
 
   await charactersPage.openCharacter('Rick Sanchez');
-  await expect(page).toHaveURL(/\/characters\/1\?page=1/u);
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\/1\?page=1$/u);
   await expect(page.getByRole('heading', { name: 'Rick Sanchez' })).toBeVisible();
 
   await charactersPage.closeDetails();
-  await expect(page).toHaveURL(/\/characters\?page=1$/u);
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\?page=1$/u);
   await expect(page.getByRole('heading', { name: 'Rick Sanchez' })).not.toBeVisible();
   await expect(page.getByText('Rick Sanchez')).toBeVisible();
 });
@@ -114,11 +114,12 @@ test('searches characters and updates the URL', async ({ page }) => {
   const charactersPage = new CharactersPage(page);
 
   await charactersPage.goto();
-  await expect(page).toHaveURL(/\/characters\?page=1$/u);
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\?page=1$/u);
   await expect(page.getByText('Rick Sanchez')).toBeVisible();
   await expect(page.getByText('Morty Smith')).toBeVisible();
 
   await charactersPage.searchFor('Rick');
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\?/u);
   await expect(page).toHaveURL(/page=1/u);
   await expect(page).toHaveURL(/search=Rick/u);
   await expect(page.getByText('Rick Sanchez')).toBeVisible();
@@ -128,11 +129,11 @@ test('searches characters and updates the URL', async ({ page }) => {
 test('shows 404 page for unknown route and returns to catalog', async ({ page }) => {
   await mockCharactersApi(page);
 
-  await page.goto('/unknown-route');
+  await page.goto('unknown-route');
   await expect(page.getByRole('heading', { name: '404 - Page Not Found' })).toBeVisible();
   await expect(page.getByText('The page you are looking for does not exist.')).toBeVisible();
 
   await page.getByRole('link', { name: 'Go to Character Catalog' }).click();
-  await expect(page).toHaveURL(/\/characters\?page=1$/u);
+  await expect(page).toHaveURL(/\/React-Routing-SPA\/characters\?page=1$/u);
   await expect(page.getByRole('heading', { name: 'Characters catalog' })).toBeVisible();
 });

@@ -50,11 +50,14 @@ let fetchMock: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   fetchMock = vi.fn().mockImplementation((input: string | URL | Request) => {
     const url = input instanceof Request ? input.url : String(input);
+
     if (/\/character\/1(?:\?|$)/u.test(url)) {
       return Promise.resolve(createMockResponse(mockCharacters[0]));
     }
+
     return Promise.resolve(createMockResponse(mockCharactersResponse));
   });
+
   vi.stubGlobal('fetch', fetchMock);
 });
 
@@ -76,12 +79,16 @@ it('opens and closes character details preserving search params', async () => {
   await router.navigate('/characters?page=1&search=rick');
   render(<App />);
 
-  const rickLink = await screen.findByRole('link', { name: /Rick Sanchez/iu });
+  const rickLink = await screen.findByRole('link', {
+    name: /Rick Sanchez/iu,
+  });
+
   fireEvent.click(rickLink);
 
   expect(await screen.findByText('Status: Alive')).toBeInTheDocument();
   expect(rickLink).toHaveAttribute('aria-current', 'page');
-  expect(window.location.pathname).toBe('/characters/1');
+
+  expect(window.location.pathname).toBe('/React-Routing-SPA/characters/1');
   expect(window.location.search).toBe('?page=1&search=rick');
 
   fireEvent.click(screen.getByRole('link', { name: 'Close' }));
@@ -89,6 +96,7 @@ it('opens and closes character details preserving search params', async () => {
   await waitFor(() => {
     expect(screen.queryByRole('link', { name: 'Close' })).not.toBeInTheDocument();
   });
-  expect(window.location.pathname).toBe('/characters');
+
+  expect(window.location.pathname).toBe('/React-Routing-SPA/characters');
   expect(window.location.search).toBe('?page=1&search=rick');
 });

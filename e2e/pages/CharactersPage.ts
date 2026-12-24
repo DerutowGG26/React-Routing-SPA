@@ -18,7 +18,7 @@ export class CharactersPage {
   }
 
   async goto() {
-    await this.page.goto('/characters?page=1');
+    await this.page.goto('characters?page=1');
   }
 
   async searchFor(name: string) {

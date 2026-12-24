@@ -172,3 +172,12 @@
 
 - Completed the About page with the author's GitHub profile and a link to the official RS School React course.
 - Added consistent styling for About page links, including accent colors and hover effects.
+
+## 2026-12-24 — Deployment platform
+
+- **Did:** Selected GitHub Pages with GitHub Actions for deploying the SPA.
+- **Options considered:** GitHub Pages, Netlify and Vercel. Compared GitHub integration, setup complexity and hosting.
+- **Decision & justification:** Chose GitHub Pages because the project is already hosted on GitHub, the repository is public, and GitHub Actions can build and publish the application without an external hosting platform.
+- **Additional decision:** Use the same `/React-Routing-SPA/` base path in development and production so local and deployed URLs follow the same structure.
+- **Concepts explained:** Vite base path, React Router basename, GitHub Actions deployment workflow and SPA fallback.
+- **TODO:** Configure the project base path, router basename, 404 fallback and deployment workflow.

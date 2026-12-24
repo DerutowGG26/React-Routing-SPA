@@ -18,8 +18,12 @@ import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/React-Routing-SPA/',
   plugins: [react()],
   test: {
+    env: {
+      BASE_URL: '/React-Routing-SPA/',
+    },
     globals: true,
     environment: 'jsdom',
     setupFiles: './vitest.setup.ts',

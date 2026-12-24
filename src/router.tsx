@@ -41,38 +41,43 @@ function InitialLoadingFallback() {
   return <output>Loading application...</output>;
 }
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <RootLayout />,
+      errorElement: <RootErrorPage />,
+      HydrateFallback: InitialLoadingFallback,
+      children: [
+        {
+          index: true,
+          element: null,
+          loader: () => redirect('/characters?page=1'),
+        },
+        {
+          path: 'characters',
+          element: <CharactersLayout />,
+          loader: charactersLoader,
+          children: [
+            {
+              path: ':id',
+              element: <CharacterDetailsPage />,
+              loader: characterDetailsLoader,
+            },
+          ],
+        },
+        {
+          path: 'about',
+          element: <AboutPage />,
+        },
+        {
+          path: '*',
+          element: <NotFoundPage />,
+        },
+      ],
+    },
+  ],
   {
-    path: '/',
-    element: <RootLayout />,
-    errorElement: <RootErrorPage />,
-    HydrateFallback: InitialLoadingFallback,
-    children: [
-      {
-        index: true,
-        element: null,
-        loader: () => redirect('/characters?page=1'),
-      },
-      {
-        path: 'characters',
-        element: <CharactersLayout />,
-        loader: charactersLoader,
-        children: [
-          {
-            path: ':id',
-            element: <CharacterDetailsPage />,
-            loader: characterDetailsLoader,
-          },
-        ],
-      },
-      {
-        path: 'about',
-        element: <AboutPage />,
-      },
-      {
-        path: '*',
-        element: <NotFoundPage />,
-      },
-    ],
+    basename: import.meta.env.BASE_URL,
   },
-]);
+);
