@@ -127,3 +127,11 @@
 - **Decision & justification:** Chose one CharactersPage because I prefer keeping all catalog interactions together in one file.
 - **Concepts explained:** Page Object Model, locators, reusable page actions.
 - **TODO:** Implement CharactersPage and E2E user journeys.
+
+## 2026-12-24 — 404 E2E test navigation
+
+- **Did:** Selected direct navigation with page.goto() for testing an unknown route.
+- **Options considered:** Direct navigation in the test versus adding a method to CharactersPage. Compared responsibility, reusability and code simplicity. Reading: docs/README.md — Playwright.
+- **Decision & justification:** Chose direct navigation because the 404 check is an occasional standalone action and does not justify adding another method to CharactersPage.
+- **Concepts explained:** Direct browser navigation in Playwright, testing unknown routes and user-visible behavior.
+- **TODO:** Implement and run the 404 E2E test.
