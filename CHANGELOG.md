@@ -143,3 +143,27 @@
 - **Decision & justification:** Chose direct navigation because the 404 check is an occasional standalone action and does not justify another Page Object method.
 - **Concepts explained:** E2E testing, API mocking, Page Object Model, URL assertions and user-visible behavior.
 - **TODO:** Implement responsive dark visual design, complete About page and deployment.
+
+## 2026-12-24 — Visual design direction
+
+- **Did:** Selected a simple modern dark visual style for the Character Catalog.
+- **Options considered:** Dark Sci-Fi, Modern Minimal and Premium Dark. Compared visual complexity, readability and suitability for a character catalog.
+- **Decision & justification:** Chose a simple modern dark design because I think it will look good for this type of page without unnecessary visual complexity.
+- **Concepts explained:** Visual hierarchy, color palette, typography and responsive design.
+- **TODO:** Choose CSS organization and implement the visual design.
+
+## 2026-12-24 — Shared CSS organization
+
+- **Did:** Selected one shared stylesheet for the application.
+- **Options considered:** One global CSS file versus separate component CSS files.
+- **Decision & justification:** Chose one shared CSS file because it is faster to develop and easier to maintain for this project's size.
+- **Concepts explained:** Global styles, CSS variables, typography, responsive layouts.
+- **TODO:** Implement the modern dark visual design.
+
+## 2026-12-24 — Global route error handling
+
+- **Did:** Selected a root-level error boundary for handling application route errors.
+- **Options considered:** Error boundary on the character details route, characters route or root route. Compared error isolation and application-wide coverage.
+- **Decision & justification:** Chose root-level error handling because I want errors from any part of the application to be handled consistently.
+- **Concepts explained:** React Router errorElement, route error boundaries, loader errors and fallback UI.
+- **TODO:** Implement a global error page with a user-friendly message and navigation back to the catalog.

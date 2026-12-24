@@ -5,6 +5,7 @@ import { CharacterDetailsPage } from './pages/CharacterDetailsPage';
 import { AboutPage } from './pages/AboutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { getCharacters, getCharacter } from './services/characterService';
+import { RootErrorPage } from './pages/RootErrorPage';
 
 export async function charactersLoader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <RootErrorPage />,
     HydrateFallback: InitialLoadingFallback,
     children: [
       {
