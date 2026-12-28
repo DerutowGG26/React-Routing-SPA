@@ -79,3 +79,11 @@
 - **Decision & justification:** Chose incrementing quantity because the same product should appear as one cart item with an increased quantity instead of multiple duplicate entries.
 - **Concepts explained:** Cart item identity, quantity updates.
 - **TODO:** Implement cart actions and selectors.
+
+## 2026-12-28 — Zero quantity behavior
+
+- **Did:** Defined automatic cart item removal when quantity reaches zero.
+- **Options considered:** Keep quantity at 1 or remove the item at 0.
+- **Decision & justification:** Chose automatic removal because it is simpler and more intuitive for the user.
+- **Concepts explained:** Cart item lifecycle, quantity updates.
+- **TODO:** Implement cart actions and selectors.
