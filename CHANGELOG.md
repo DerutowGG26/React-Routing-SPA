@@ -87,3 +87,19 @@
 - **Decision & justification:** Chose automatic removal because it is simpler and more intuitive for the user.
 - **Concepts explained:** Cart item lifecycle, quantity updates.
 - **TODO:** Implement cart actions and selectors.
+
+## 2026-12-28 — Product and cart types
+
+- **Did:** Created ProductRating, Product and CartItem TypeScript interfaces.
+- **Options considered:** Separate product and cart types, with CartItem extending Product.
+- **Decision & justification:** Used a full product object with an additional quantity property to retain all product information inside the cart.
+- **Concepts explained:** TypeScript interfaces, interface extension, API data structure.
+- **TODO:** Use these types in the API service and cart store.
+
+## 2026-12-28 — Zustand cart store implementation
+
+- **Did:** Implemented the Zustand cart store with addItem, removeItem, updateQuantity and clearCart actions.
+- **Options considered:** Immutable state updates, Zustand persist middleware, partialize and derived selectors.
+- **Decision & justification:** Used Zustand persist to save cart items in localStorage, immutable updates to manage cart contents, and selectors to calculate item count and total price without duplicating state.
+- **Concepts explained:** Zustand create, set, persist, partialize, selectors, immutable updates.
+- **TODO:** Add unit tests for cart actions, selectors and persistence.
