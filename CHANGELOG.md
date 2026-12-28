@@ -103,3 +103,11 @@
 - **Decision & justification:** Used Zustand persist to save cart items in localStorage, immutable updates to manage cart contents, and selectors to calculate item count and total price without duplicating state.
 - **Concepts explained:** Zustand create, set, persist, partialize, selectors, immutable updates.
 - **TODO:** Add unit tests for cart actions, selectors and persistence.
+
+## 2026-12-28 — Cart store unit tests
+
+- **Did:** Added 10 unit tests covering cart actions, selectors and localStorage persistence.
+- **Options considered:** Tested state updates, derived values and persistence independently.
+- **Decision & justification:** Used Vitest to verify cart behavior and ensure store logic works correctly.
+- **Concepts explained:** Unit testing, test isolation, localStorage mocking and rehydration.
+- **TODO:** Implement product API service and catalog.
