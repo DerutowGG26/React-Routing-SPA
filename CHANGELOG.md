@@ -3,18 +3,10 @@
 ## 2026-12-28 — State library selection
 
 - **Did:** Selected Zustand as the global state management library.
-- **Options considered:** Redux Toolkit and Zustand; compared structure, selective subscriptions, persistence, testing and Task 4 compatibility.
+- **Options considered:** Redux Toolkit and Zustand; compared structure, selective subscriptions, persistence, testing compatibility.
 - **Decision & justification:** Chose Zustand because it does not require a Provider wrapper and its persist middleware makes cart persistence straightforward.
 - **Concepts explained:** Zustand stores, selectors, persist middleware.
 - **TODO:** Define store shape and persistence configuration.
-
-## 2026-12-28 — State library selection
-
-- **Did:** Selected Zustand.
-- **Options considered:** Redux Toolkit and Zustand.
-- **Decision & justification:** Chose Zustand because it does not require a Provider wrapper and provides persist middleware for straightforward localStorage persistence.
-- **Concepts explained:** Zustand stores, selectors, persist middleware.
-- **TODO:** Configure the cart store.
 
 ## 2026-12-28 — State architecture
 
@@ -79,3 +71,11 @@
 - **Decision & justification:** Chose Context for theme because it changes infrequently and affects the entire UI. Chose Zustand for cart because it changes frequently and benefits from selective subscriptions.
 - **Concepts explained:** Context propagation, selective subscriptions, global state.
 - **TODO:** Implement Theme Context and Zustand cart store.
+
+## 2026-12-28 — Cart add behavior
+
+- **Did:** Defined repeated product addition behavior.
+- **Options considered:** Increment quantity or ignore repeated additions.
+- **Decision & justification:** Chose incrementing quantity because the same product should appear as one cart item with an increased quantity instead of multiple duplicate entries.
+- **Concepts explained:** Cart item identity, quantity updates.
+- **TODO:** Implement cart actions and selectors.
