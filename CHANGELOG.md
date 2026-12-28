@@ -1,1 +1,81 @@
 # Decision log — Mini-shop (Task 3)
+
+## 2026-12-28 — State library selection
+
+- **Did:** Selected Zustand as the global state management library.
+- **Options considered:** Redux Toolkit and Zustand; compared structure, selective subscriptions, persistence, testing and Task 4 compatibility.
+- **Decision & justification:** Chose Zustand because it does not require a Provider wrapper and its persist middleware makes cart persistence straightforward.
+- **Concepts explained:** Zustand stores, selectors, persist middleware.
+- **TODO:** Define store shape and persistence configuration.
+
+## 2026-12-28 — State library selection
+
+- **Did:** Selected Zustand.
+- **Options considered:** Redux Toolkit and Zustand.
+- **Decision & justification:** Chose Zustand because it does not require a Provider wrapper and provides persist middleware for straightforward localStorage persistence.
+- **Concepts explained:** Zustand stores, selectors, persist middleware.
+- **TODO:** Configure the cart store.
+
+## 2026-12-28 — State architecture
+
+- **Did:** Separated server data from client state.
+- **Options considered:** Store products and cart together, or manage products separately from the cart.
+- **Decision & justification:** Chose separate product data and cart state because server data and user-owned client state have different responsibilities and lifecycles.
+- **Concepts explained:** Server state vs client state.
+- **TODO:** Define cart item structure and selectors.
+
+## 2026-12-28 — Cart item structure
+
+- **Did:** Selected full product objects for cart items.
+- **Options considered:** Store a complete product object or only productId and quantity.
+- **Decision & justification:** Chose full product objects because the cart should retain all product information independently and provide a straightforward way to render cart items.
+- **Concepts explained:** Product snapshots, server state vs client state, stale data.
+- **TODO:** Define cart actions and selectors.
+
+## 2026-12-28 — Derived cart values
+
+- **Did:** Decided to calculate cart totals and item counts through selectors.
+- **Options considered:** Store derived values separately or calculate them from cart items.
+- **Decision & justification:** Chose selectors because derived values should stay synchronized with cart items without duplicating state.
+- **Concepts explained:** Derived state, selectors, selective subscriptions.
+- **TODO:** Configure cart persistence.
+
+## 2026-12-28 — Cart persistence
+
+- **Did:** Selected Zustand persist middleware for cart persistence.
+- **Options considered:** Zustand persist middleware or a custom useEffect/custom hook.
+- **Decision & justification:** Chose persist because it keeps persistence and rehydration inside the store without requiring a separate effect.
+- **Concepts explained:** Persistence, rehydration, partialize.
+- **TODO:** Configure persistence for cart items only.
+
+## 2026-12-28 — Routing library
+
+- **Did:** Selected React Router for application navigation.
+- **Options considered:** React Router, TanStack Router, or no router.
+- **Decision & justification:** Chose React Router because I am already familiar with it and can implement navigation without learning another routing library.
+- **Concepts explained:** SPA navigation, layouts, nested routes.
+- **TODO:** Define application routes and shared layout.
+
+## 2026-12-28 — Product data source
+
+- **Did:** Selected FakeStore API for product data.
+- **Options considered:** FakeStore API or local products.json.
+- **Decision & justification:** Chose FakeStore API to work with remote product data while keeping server state separate from the Zustand client-side cart.
+- **Concepts explained:** Server state, client state, API fetching.
+- **TODO:** Define product fetching and error handling.
+
+## 2026-12-28 — Product fetching strategy
+
+- **Did:** Selected useEffect with a separate API service.
+- **Options considered:** React Router Loaders or useEffect with an API service.
+- **Decision & justification:** Chose useEffect because it keeps loading and error states close to the product catalog and makes retry functionality straightforward.
+- **Concepts explained:** API services, useEffect, loading/error states.
+- **TODO:** Implement product fetching and retry handling.
+
+## 2026-12-28 — Context vs Store
+
+- **Did:** Assigned theme management to React Context and cart management to Zustand.
+- **Options considered:** Using Context or a global store for application state.
+- **Decision & justification:** Chose Context for theme because it changes infrequently and affects the entire UI. Chose Zustand for cart because it changes frequently and benefits from selective subscriptions.
+- **Concepts explained:** Context propagation, selective subscriptions, global state.
+- **TODO:** Implement Theme Context and Zustand cart store.
