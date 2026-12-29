@@ -247,3 +247,11 @@
 - **Decision & justification:** Chose individual selectors to reuse existing store selectors and keep subscriptions straightforward.
 - **Concepts explained:** Zustand selectors, derived state, MemoryRouter, integration testing.
 - **TODO:** Add cart navigation and persistent cart summary to Layout.
+
+## 2026-12-29 — CartSummary component architecture
+
+- **Did:** Selected a separate CartSummary component for persistent cart information in Layout.
+- **Options considered:** Keep cart summary inside Layout or extract it into a separate component.
+- **Decision & justification:** Chose a separate component to isolate Zustand subscriptions and prevent Layout from subscribing directly to frequently changing cart state.
+- **Concepts explained:** Component composition, selective subscriptions, Zustand selectors, render isolation.
+- **TODO:** Implement CartSummary and integrate it into Layout.

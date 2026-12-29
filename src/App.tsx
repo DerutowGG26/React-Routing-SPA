@@ -8,6 +8,7 @@
  */
 import { Route, Routes } from 'react-router';
 import { Layout } from './layouts/Layout';
+import { CartPage } from './pages/CartPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -16,6 +17,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<CatalogPage />} />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
