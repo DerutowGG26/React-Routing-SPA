@@ -231,3 +231,19 @@
 - **Decision & justification:** Kept CartItemRow independent of Zustand and passed actions through callback props.
 - **Concepts explained:** Callback props, component testing, userEvent, accessible button names.
 - **TODO:** Implement CartPage and cart summary.
+
+## 2026-12-29 — CartPage Zustand subscriptions
+
+- **Did:** Selected separate Zustand selectors for CartPage.
+- **Options considered:** Individual selectors or one object selector with useShallow.
+- **Decision & justification:** Chose separate selectors because they are straightforward for five values, reuse existing selectors and require no additional imports.
+- **Concepts explained:** Zustand selectors, selective subscriptions, derived state.
+- **TODO:** Implement CartPage and connect cart actions.
+
+## 2026-12-29 — CartPage implementation and tests
+
+- **Did:** Implemented CartPage with empty state, cart items, quantity updates, removal and calculated totals. Added five integration tests.
+- **Options considered:** Individual Zustand selectors or useShallow object selector.
+- **Decision & justification:** Chose individual selectors to reuse existing store selectors and keep subscriptions straightforward.
+- **Concepts explained:** Zustand selectors, derived state, MemoryRouter, integration testing.
+- **TODO:** Add cart navigation and persistent cart summary to Layout.
