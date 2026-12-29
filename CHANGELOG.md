@@ -135,3 +135,27 @@
 - **Decision & justification:** Used native Response objects because they provide realistic HTTP status and JSON behavior without additional dependencies.
 - **Concepts explained:** vi.fn, vi.stubGlobal, Response, HTTP errors, test cleanup.
 - **TODO:** Connect the product API service to the catalog and implement loading, error and retry states.
+
+## 2026-12-29 — Product loading hook
+
+- **Did:** Selected a dedicated useProducts hook for product loading.
+- **Options considered:** Manage loading in Catalog, create a reusable hook, or manage it in App.
+- **Decision & justification:** Chose a separate hook to keep fetching, loading, error, retry and request cancellation outside UI components. Since CartItem stores the complete Product object, the catalog and cart do not need to share product data through Outlet context.
+- **Concepts explained:** Custom hooks, separation of concerns, AbortController, React Router Outlet context.
+- **TODO:** Implement useProducts and connect it to the catalog.
+
+## 2026-12-29 — Product loading retry mechanism
+
+- **Did:** Selected a state-based retry mechanism for useProducts.
+- **Options considered:** A useState counter triggering useEffect or a separate loading function with useRef for AbortController management.
+- **Decision & justification:** Chose a useState counter because it keeps the request lifecycle and AbortController cleanup inside one useEffect without manually synchronizing multiple request entry points.
+- **Concepts explained:** useState, useEffect dependencies, effect cleanup, AbortController, request cancellation.
+- **TODO:** Add AbortSignal support to the API service and implement the useProducts hook.
+
+## 2026-12-29 — Abortable product API requests
+
+- **Did:** Added AbortSignal support to fetchProducts and updated API service tests.
+- **Options considered:** Keep requests non-cancellable or pass AbortSignal to the Fetch API.
+- **Decision & justification:** Added a required AbortSignal parameter so the useProducts hook can cancel outdated requests during cleanup.
+- **Concepts explained:** AbortController, AbortSignal, fetch options, runtime type guards, unknown.
+- **TODO:** Implement useProducts with loading, error, retry and request cancellation.

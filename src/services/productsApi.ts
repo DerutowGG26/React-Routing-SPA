@@ -1,47 +1,52 @@
-import type { Product } from '../types/product';
+import type { Product, ProductRating } from '../types/product';
 
 const PRODUCTS_API_URL = 'https://fakestoreapi.com/products';
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isProductRating(value: unknown): value is ProductRating {
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  return typeof value.rate === 'number' && typeof value.count === 'number';
+}
+
 function isProduct(value: unknown): value is Product {
-  if (typeof value !== 'object' || value === null) {
+  if (!isRecord(value)) {
     return false;
   }
-
-  const product = value as Record<string, unknown>;
-  const rating = product.rating;
-
-  if (typeof rating !== 'object' || rating === null) {
-    return false;
-  }
-
-  const productRating = rating as Record<string, unknown>;
 
   return (
-    typeof product.id === 'number' &&
-    typeof product.title === 'string' &&
-    typeof product.price === 'number' &&
-    typeof product.description === 'string' &&
-    typeof product.category === 'string' &&
-    typeof product.image === 'string' &&
-    typeof productRating.rate === 'number' &&
-    typeof productRating.count === 'number'
+    typeof value.id === 'number' &&
+    typeof value.title === 'string' &&
+    typeof value.price === 'number' &&
+    typeof value.description === 'string' &&
+    typeof value.category === 'string' &&
+    typeof value.image === 'string' &&
+    isProductRating(value.rating)
   );
 }
 
-export async function fetchProducts(): Promise<Product[]> {
-  const response = await fetch(PRODUCTS_API_URL);
+function isProductArray(value: unknown): value is Product[] {
+  return Array.isArray(value) && value.every((item) => isProduct(item));
+}
+
+export async function fetchProducts(signal: AbortSignal): Promise<Product[]> {
+  const response = await fetch(PRODUCTS_API_URL, { signal });
 
   if (!response.ok) {
     const details = response.statusText
       ? `${response.status} ${response.statusText}`
       : String(response.status);
-
     throw new Error(`Failed to fetch products: ${details}`);
   }
 
   const data: unknown = await response.json();
 
-  if (!Array.isArray(data) || !data.every((item) => isProduct(item))) {
+  if (!isProductArray(data)) {
     throw new Error('Failed to fetch products: invalid response data');
   }
 
