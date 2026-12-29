@@ -358,3 +358,19 @@
 - Cover catalog, cart operations, persistence, theme switching, and not-found routing.
 
 - Update the starter smoke test to verify an existing accessible navigation link instead of an outdated template heading.
+
+## 2026-12-29 — Deployment platform
+
+- **Did:** Selected GitHub Pages for deployment.
+- **Options considered:** GitHub Pages, Netlify and Vercel.
+- **Decision & justification:** Chose GitHub Pages because I am already familiar with it and have experience with its deployment workflow.
+- **Concepts explained:** Static hosting, Vite base path, GitHub Actions deployment.
+- **TODO:** Configure deployment workflow and publish the Mini Shop.
+
+## 2026-12-29 — GitHub Pages deployment structure
+
+- **Did:** Selected a combined GitHub Pages deployment for Task 2 and Task 3.
+- **Options considered:** Replace the existing deployment or preserve both applications under separate paths.
+- **Decision & justification:** Chose separate paths because I want both projects to remain available as separate websites.
+- **Concepts explained:** GitHub Pages artifacts, Vite base paths, SPA basename, multi-app deployment.
+- **TODO:** Configure the combined deployment workflow and publish both applications.
