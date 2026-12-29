@@ -4,16 +4,16 @@ import { ThemeToggle } from '../components/ThemeToggle';
 
 export function Layout() {
   return (
-    <div>
-      <header>
-        <p>Mini Shop</p>
-        <nav aria-label="Main navigation">
+    <div className="app-shell">
+      <header className="site-header">
+        <p className="site-brand">Mini Shop</p>
+        <nav className="site-nav" aria-label="Main navigation">
           <Link to="/">Catalog</Link>
         </nav>
         <ThemeToggle />
         <CartSummary />
       </header>
-      <main>
+      <main className="main-content">
         <Outlet />
       </main>
     </div>

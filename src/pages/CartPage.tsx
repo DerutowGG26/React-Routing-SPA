@@ -12,16 +12,18 @@ export function CartPage() {
   const formattedTotal = `$${total.toFixed(2)}`;
 
   return (
-    <section>
-      <h1>Cart</h1>
+    <section className="cart-page">
+      <h1 className="page-title">Cart</h1>
       {items.length === 0 ? (
-        <div>
+        <div className="cart-empty">
           <p>Empty cart</p>
-          <Link to="/">Back to catalog</Link>
+          <Link to="/" className="cart-empty__link">
+            Back to catalog
+          </Link>
         </div>
       ) : (
         <>
-          <div>
+          <div className="cart-items">
             {items.map((item) => (
               <CartItemRow
                 key={item.id}
@@ -31,9 +33,9 @@ export function CartPage() {
               />
             ))}
           </div>
-          <div>
-            <p>Total items: {totalItems}</p>
-            <p>Total: {formattedTotal}</p>
+          <div className="cart-total">
+            <p className="cart-total__items">Total items: {totalItems}</p>
+            <p className="cart-total__price">Total: {formattedTotal}</p>
           </div>
         </>
       )}

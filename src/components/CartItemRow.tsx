@@ -10,21 +10,23 @@ export function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowPro
   const formattedPrice = `$${item.price.toFixed(2)}`;
 
   return (
-    <article>
-      <img src={item.image} alt={item.title} loading="lazy" />
-      <h2>{item.title}</h2>
-      <p>{formattedPrice}</p>
-      <div>
+    <article className="cart-item">
+      <img className="cart-item__image" src={item.image} alt={item.title} loading="lazy" />
+      <h2 className="cart-item__title">{item.title}</h2>
+      <p className="cart-item__price">{formattedPrice}</p>
+      <div className="cart-item__quantity">
         <button
           type="button"
+          className="cart-item__quantity-button"
           aria-label={`Decrease quantity of ${item.title}`}
           onClick={() => onQuantityChange(item.id, item.quantity - 1)}
         >
           −
         </button>
-        <span>{item.quantity}</span>
+        <span className="cart-item__quantity-value">{item.quantity}</span>
         <button
           type="button"
+          className="cart-item__quantity-button"
           aria-label={`Increase quantity of ${item.title}`}
           onClick={() => onQuantityChange(item.id, item.quantity + 1)}
         >
@@ -33,8 +35,9 @@ export function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowPro
       </div>
       <button
         type="button"
-        onClick={() => onRemove(item.id)}
+        className="cart-item__remove"
         aria-label={`Remove ${item.title} from cart`}
+        onClick={() => onRemove(item.id)}
       >
         Remove
       </button>

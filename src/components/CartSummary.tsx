@@ -7,19 +7,21 @@ export function CartSummary() {
   const formattedTotal = `$${total.toFixed(2)}`;
 
   return (
-    <section aria-label="Cart summary">
-      <p>Cart ({totalItems})</p>
-      <dl>
-        <div>
-          <dt>Items</dt>
-          <dd>{totalItems}</dd>
+    <section className="cart-summary" aria-label="Cart summary">
+      <p className="cart-summary__title">Cart ({totalItems})</p>
+      <dl className="cart-summary__details">
+        <div className="cart-summary__row">
+          <dt className="cart-summary__label">Items</dt>
+          <dd className="cart-summary__value">{totalItems}</dd>
         </div>
-        <div>
-          <dt>Total</dt>
-          <dd>{formattedTotal}</dd>
+        <div className="cart-summary__row">
+          <dt className="cart-summary__label">Total</dt>
+          <dd className="cart-summary__value">{formattedTotal}</dd>
         </div>
       </dl>
-      <Link to="/cart">View cart →</Link>
+      <Link to="/cart" className="cart-summary__link">
+        View cart →
+      </Link>
     </section>
   );
 }

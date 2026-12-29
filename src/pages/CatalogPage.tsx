@@ -7,20 +7,22 @@ export function CatalogPage() {
   const addItem = useCartStore((state) => state.addItem);
 
   return (
-    <section>
-      <h1>Products</h1>
-      {isLoading && <output>Loading...</output>}
+    <section className="catalog-page">
+      <h1 className="page-title">Products</h1>
+      {isLoading && <output className="catalog-loading">Loading...</output>}
       {!isLoading && error !== null && (
-        <div>
+        <div className="catalog-error">
           <p role="alert">{error}</p>
-          <button type="button" onClick={retry}>
+          <button type="button" className="catalog-error__button" onClick={retry}>
             Retry
           </button>
         </div>
       )}
-      {!isLoading && error === null && products.length === 0 && <p>No products found</p>}
+      {!isLoading && error === null && products.length === 0 && (
+        <p className="catalog-empty">No products found</p>
+      )}
       {!isLoading && error === null && products.length > 0 && (
-        <div>
+        <div className="product-grid">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} onAddToCart={addItem} />
           ))}

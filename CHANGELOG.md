@@ -311,3 +311,50 @@
 - **Decision & justification:** Chose separate theme-specific rules because I want each theme to have its own colors and visual appearance so that both look polished and consistent.
 - **Concepts explained:** CSS selectors, data attributes, cascade, theme-specific styling.
 - **TODO:** Implement light and dark theme styles.
+
+## 2026-12-29 — Premium design direction and CSS structure
+
+- **Did:** Selected the stylesheet organization and visual direction for the Mini-shop.
+- **Options considered:** A single styles.css file or a styles directory with multiple files; Modern, Natural or Premium visual direction.
+- **Decision & justification:** Chose one CSS file because it is simpler to maintain. Chose Premium because I want the shop to have a polished and distinctive visual appearance.
+- **Concepts explained:** CSS organization, visual hierarchy, theme-specific styling, responsive design.
+- **TODO:** Define the premium color palette and implement the global styles.
+
+## 2026-12-29 — Midnight and Silver color palette
+
+- **Did:** Selected the color palette for the Premium Mini Shop.
+- **Options considered:** Obsidian & Champagne, Midnight & Silver, Espresso & Copper.
+- **Decision & justification:** Chose Midnight & Silver because its cool navy, silver and white colors create a modern premium appearance.
+- **Concepts explained:** Color palette, contrast, visual hierarchy.
+- **TODO:** Apply the palette to both themes.
+
+## 2026-12-29 — Component CSS class strategy
+
+- **Did:** Selected custom CSS classes for component styling.
+- **Options considered:** Semantic HTML selectors or dedicated component classes.
+- **Decision & justification:** Chose custom classes because the same HTML elements serve different purposes across components. Dedicated classes prevent conflicting styles and fragile nested selectors.
+- **Concepts explained:** CSS selectors, class naming, semantic HTML, style isolation.
+- **TODO:** Add component classes and implement styles.css.
+
+## 2026-12-29 — Compact Premium content width
+
+- **Did:** Selected the maximum content width for the application.
+- **Options considered:** Compact Premium (1200px) or Spacious Premium (1440px).
+- **Decision & justification:** Chose 1200px because it keeps the product catalog balanced, makes cart rows easier to scan and preserves comfortable side margins on typical laptops.
+- **Concepts explained:** CSS max-width, centered containers, responsive spacing.
+- **TODO:** Implement global layout styles.
+
+### Theme Context testing strategy
+
+- Use React Testing Library with a small consumer component.
+- Cover the default light theme, theme toggling, document data-theme attribute, and useTheme outside ThemeProvider.
+- Prefer testing observable behavior instead of implementation details.
+
+### Playwright E2E test organization
+
+- Keep the existing smoke test in `example.spec.ts`.
+- Add user journey tests in a separate `shop.spec.ts`.
+- Mock the FakeStore API with Playwright `page.route()` for deterministic tests.
+- Cover catalog, cart operations, persistence, theme switching, and not-found routing.
+
+- Update the starter smoke test to verify an existing accessible navigation link instead of an outdated template heading.

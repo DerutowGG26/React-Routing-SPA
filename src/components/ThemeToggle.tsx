@@ -5,7 +5,7 @@ export function ThemeToggle() {
   const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
 
   return (
-    <button type="button" onClick={toggleTheme}>
+    <button type="button" className="theme-toggle" onClick={toggleTheme}>
       {label}
     </button>
   );
