@@ -159,3 +159,27 @@
 - **Decision & justification:** Added a required AbortSignal parameter so the useProducts hook can cancel outdated requests during cleanup.
 - **Concepts explained:** AbortController, AbortSignal, fetch options, runtime type guards, unknown.
 - **TODO:** Implement useProducts with loading, error, retry and request cancellation.
+
+## 2026-12-29 — Catalog component structure
+
+- **Did:** Selected a two-component architecture: CatalogPage and ProductCard.
+- **Options considered:** Two components or three components with a separate ProductGrid.
+- **Decision & justification:** Chose two components because extracting the current simple map and CSS grid would add abstraction without meaningful independent functionality.
+- **Concepts explained:** Component responsibilities, composition, props.
+- **TODO:** Define ProductCard props and implement the catalog.
+
+## 2026-12-29 — Product card cart interaction
+
+- **Did:** Selected callback props for communication between CatalogPage and ProductCard.
+- **Options considered:** Pass an onAddToCart callback through props or connect ProductCard directly to Zustand.
+- **Decision & justification:** Chose callback props because ProductCard remains a presentational component, is easier to test independently and does not depend on Zustand. CatalogPage subscribes only to the stable addItem action.
+- **Concepts explained:** Props, callback functions, presentational components, Zustand selectors.
+- **TODO:** Implement ProductCard and connect it to CatalogPage.
+
+## 2026-12-29 — ProductCard component and tests
+
+- **Did:** Implemented ProductCard with product information, image, rating and Add to cart callback. Added three component tests.
+- **Options considered:** Tested product rendering, image accessibility and user interaction independently.
+- **Decision & justification:** Kept ProductCard independent of Zustand and tested its public props and callback behavior.
+- **Concepts explained:** React props, callback functions, semantic HTML, accessible queries, userEvent.
+- **TODO:** Implement CatalogPage and connect products to the cart store.
