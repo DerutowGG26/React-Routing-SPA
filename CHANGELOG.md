@@ -207,3 +207,27 @@
 - **Decision & justification:** Mocked useProducts to test catalog states independently and used the real cart store to verify product addition.
 - **Concepts explained:** Component integration testing, mocked hooks, partial mock state, Zustand getState, userEvent.
 - **TODO:** Implement cart page and shared cart navigation.
+
+## 2026-12-29 — Cart component architecture
+
+- **Did:** Selected CartPage and CartItemRow as the cart component structure.
+- **Options considered:** A single CartPage or a separate CartItemRow component.
+- **Decision & justification:** Chose CartItemRow because each cart row contains independent UI logic for product details, quantity controls and removal. The child component receives data and callbacks through props without depending on Zustand.
+- **Concepts explained:** Component composition, presentational components, callback props.
+- **TODO:** Define CartItemRow props and implement cart functionality.
+
+## 2026-12-29 — CartItemRow callback interface
+
+- **Did:** Selected a single onQuantityChange callback for cart quantity controls.
+- **Options considered:** Separate increase/decrease callbacks or one callback accepting productId and the new quantity.
+- **Decision & justification:** Chose one callback because it matches the existing Zustand updateQuantity action directly and avoids duplicating quantity update logic.
+- **Concepts explained:** Callback props, component composition, Zustand actions.
+- **TODO:** Implement CartItemRow and its component tests.
+
+## 2026-12-29 — CartItemRow component and tests
+
+- **Did:** Implemented CartItemRow with product information, quantity controls and removal callback. Added four component tests.
+- **Options considered:** Tested rendering, quantity changes and removal independently.
+- **Decision & justification:** Kept CartItemRow independent of Zustand and passed actions through callback props.
+- **Concepts explained:** Callback props, component testing, userEvent, accessible button names.
+- **TODO:** Implement CartPage and cart summary.
