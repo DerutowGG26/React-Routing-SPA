@@ -1,5 +1,6 @@
 import { Link, Outlet } from 'react-router';
 import { CartSummary } from '../components/CartSummary';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export function Layout() {
   return (
@@ -9,6 +10,7 @@ export function Layout() {
         <nav aria-label="Main navigation">
           <Link to="/">Catalog</Link>
         </nav>
+        <ThemeToggle />
         <CartSummary />
       </header>
       <main>

@@ -255,3 +255,59 @@
 - **Decision & justification:** Chose a separate component to isolate Zustand subscriptions and prevent Layout from subscribing directly to frequently changing cart state.
 - **Concepts explained:** Component composition, selective subscriptions, Zustand selectors, render isolation.
 - **TODO:** Implement CartSummary and integrate it into Layout.
+
+## 2026-12-29 — Theme Context API and persistence
+
+- **Did:** Defined the Theme Context API and initial theme behavior.
+- **Options considered:** A theme union with toggleTheme or isDark with toggleTheme; persist the theme in localStorage or reset it on reload.
+- **Decision & justification:** Chose theme as 'light' | 'dark' with toggleTheme and no localStorage persistence. This keeps the Context focused on theme state and avoids adding unnecessary persistence logic.
+- **Concepts explained:** React Context, context value, Provider, useContext, state initialization.
+- **TODO:** Define the context file structure and implement the ThemeProvider and theme toggle.
+
+## 2026-12-29 — Theme Context file structure
+
+- **Did:** Selected a single module for Theme Context implementation.
+- **Options considered:** One file containing context, provider, types and custom hook, or separate modules.
+- **Decision & justification:** Chose one file because the theme context logic is small and closely related. Keeping it together makes the implementation easier to read, import and maintain.
+- **Concepts explained:** Module structure, component composition, custom hooks, React Context.
+- **TODO:** Implement ThemeContext, ThemeProvider and useTheme.
+
+## 2026-12-29 — Theme Context missing Provider handling
+
+- **Did:** Defined error handling for Theme Context consumers outside ThemeProvider.
+- **Options considered:** A null initial context value with an explicit error or a default object with a no-op toggleTheme function.
+- **Decision & justification:** Chose null and an explicit error because a missing Provider is a configuration bug that should be detected immediately instead of silently disabling theme switching.
+- **Concepts explained:** createContext, useContext, fail-fast error handling, null checks.
+- **TODO:** Implement ThemeContext, ThemeProvider and useTheme.
+
+## 2026-12-29 — Theme DOM synchronization
+
+- **Did:** Selected the global theme application mechanism.
+- **Options considered:** Synchronize the document HTML attribute through useEffect or pass the theme attribute declaratively through Layout.
+- **Decision & justification:** Chose useEffect with data-theme on document.documentElement because the theme should affect the entire HTML document, while ThemeProvider should own both theme state and DOM synchronization.
+- **Concepts explained:** useEffect, effect dependencies, document.documentElement, DOM attributes, separation of concerns.
+- **TODO:** Implement ThemeProvider and useTheme.
+
+## 2026-12-29 — ThemeProvider application integration
+
+- **Did:** Selected the application entry point for ThemeProvider.
+- **Options considered:** Register ThemeProvider in main.tsx or App.tsx.
+- **Decision & justification:** Chose main.tsx because it already contains BrowserRouter and serves as the central entry point for global application providers. App.tsx remains focused on routing and page composition.
+- **Concepts explained:** Provider composition, application entry point, separation of concerns.
+- **TODO:** Connect ThemeProvider and add the theme toggle to Layout.
+
+## 2026-12-29 — ThemeToggle component architecture
+
+- **Did:** Selected a separate ThemeToggle component.
+- **Options considered:** Place the toggle directly in Layout or extract it into ThemeToggle.tsx.
+- **Decision & justification:** Chose a separate component because it isolates the Theme Context subscription and keeps Layout focused on page composition.
+- **Concepts explained:** Context consumers, component composition, selective subscriptions, render isolation.
+- **TODO:** Implement ThemeToggle and integrate it into Layout.
+
+## 2026-12-29 — Theme CSS organization
+
+- **Did:** Selected separate CSS rule sets for light and dark themes.
+- **Options considered:** Shared CSS variables with theme overrides or separate theme-specific CSS rules.
+- **Decision & justification:** Chose separate theme-specific rules because I want each theme to have its own colors and visual appearance so that both look polished and consistent.
+- **Concepts explained:** CSS selectors, data attributes, cascade, theme-specific styling.
+- **TODO:** Implement light and dark theme styles.
