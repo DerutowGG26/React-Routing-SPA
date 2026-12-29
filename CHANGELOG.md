@@ -183,3 +183,27 @@
 - **Decision & justification:** Kept ProductCard independent of Zustand and tested its public props and callback behavior.
 - **Concepts explained:** React props, callback functions, semantic HTML, accessible queries, userEvent.
 - **TODO:** Implement CatalogPage and connect products to the cart store.
+
+## 2026-12-29 — React Router mode
+
+- **Did:** Selected Declarative Mode for React Router.
+- **Options considered:** Declarative Mode with JSX routes or Data Mode with route objects.
+- **Decision & justification:** Chose Declarative Mode because product loading is already handled by useProducts and the application only needs simple client-side navigation between a few pages.
+- **Concepts explained:** BrowserRouter, Routes, Route, nested routes, MemoryRouter.
+- **TODO:** Configure the router and shared Layout.
+
+## 2026-12-29 — Declarative routing implementation
+
+- **Did:** Installed React Router and configured BrowserRouter, Layout, Outlet, root catalog route and Not Found route.
+- **Options considered:** JSX-based Declarative Mode and Data Mode with route objects.
+- **Decision & justification:** Chose Declarative Mode for straightforward navigation between a small number of pages without route loaders.
+- **Concepts explained:** BrowserRouter, MemoryRouter, Routes, Route, Outlet, nested routes.
+- **TODO:** Implement CatalogPage with product loading and cart integration.
+
+## 2026-12-29 — CatalogPage implementation and tests
+
+- **Did:** Connected useProducts, ProductCard and Zustand addItem in CatalogPage. Added five component tests.
+- **Options considered:** Mock product loading while keeping the real Zustand store for integration testing.
+- **Decision & justification:** Mocked useProducts to test catalog states independently and used the real cart store to verify product addition.
+- **Concepts explained:** Component integration testing, mocked hooks, partial mock state, Zustand getState, userEvent.
+- **TODO:** Implement cart page and shared cart navigation.
