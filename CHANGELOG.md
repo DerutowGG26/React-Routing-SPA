@@ -111,3 +111,27 @@
 - **Decision & justification:** Used Vitest to verify cart behavior and ensure store logic works correctly.
 - **Concepts explained:** Unit testing, test isolation, localStorage mocking and rehydration.
 - **TODO:** Implement product API service and catalog.
+
+## 2026-12-29 — FakeStore API service
+
+- **Did:** Implemented fetchProducts for retrieving products from FakeStore API.
+- **Options considered:** Trust API response types or validate external data at runtime.
+- **Decision & justification:** Added a runtime type guard to validate product data before returning it as Product[]. This prevents invalid API responses from entering the application.
+- **Concepts explained:** Fetch API, HTTP errors, unknown, runtime validation, Type Guards.
+- **TODO:** Add API service tests and implement the product catalog.
+
+## 2026-12-29 — Product API testing strategy
+
+- **Did:** Selected the testing approach for the FakeStore API service.
+- **Options considered:** Built-in Vitest fetch mocks (`vi.stubGlobal`, `vi.fn`) with native Response objects or MSW for network request interception.
+- **Decision & justification:** Chose built-in Vitest mocks because the service makes one GET request and three scenarios can be tested in a small file without additional dependencies. Native Response objects provide realistic behavior for HTTP status checks and JSON parsing.
+- **Concepts explained:** Fetch mocking, global stubs, Response, HTTP status codes, JSON parsing.
+- **TODO:** Add tests for successful requests, HTTP errors and invalid response data.
+
+## 2026-12-29 — Product API service tests
+
+- **Did:** Added three unit tests for fetchProducts: successful response, HTTP error and invalid response data.
+- **Options considered:** Native Response objects with Vitest fetch mocks.
+- **Decision & justification:** Used native Response objects because they provide realistic HTTP status and JSON behavior without additional dependencies.
+- **Concepts explained:** vi.fn, vi.stubGlobal, Response, HTTP errors, test cleanup.
+- **TODO:** Connect the product API service to the catalog and implement loading, error and retry states.
